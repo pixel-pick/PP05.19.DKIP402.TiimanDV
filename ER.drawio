@@ -1,0 +1,123 @@
+<mxfile host="app.diagrams.net" pages="3">
+  <diagram name="Заказы и производство" id="0">
+    <mxGraphModel dx="1009" dy="690" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="customers" parent="1" style="rounded=0;whiteSpace=wrap;html=0;align=left;verticalAlign=top;spacing=12;fontFamily=Arial;fontSize=13;fillColor=#ffffff;strokeColor=#1c1c1c;" value="customers&#xa;id VARCHAR(32) PK&#xa;name VARCHAR(200)&#xa;inn VARCHAR(32)&#xa;address VARCHAR(300)&#xa;phone VARCHAR(80)&#xa;kind VARCHAR(80)" vertex="1">
+          <mxGeometry height="160" width="260" x="40" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="orders" parent="1" style="rounded=0;whiteSpace=wrap;html=0;align=left;verticalAlign=top;spacing=12;fontFamily=Arial;fontSize=13;fillColor=#ffffff;strokeColor=#1c1c1c;" value="orders&#xa;id INT AI PK&#xa;customer_id VARCHAR(32)&#xa;created_by INT&#xa;status ENUM(&#39;Новый&#39;,&#39;В пр-во&#39;,&#39;Завершён&#39;)&#xa;created_at TIMESTAMP&#xa;FK customer_id → customers.id&#xa;FK created_by → users.id" vertex="1">
+          <mxGeometry height="160" width="280" x="400" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="products" parent="1" style="rounded=0;whiteSpace=wrap;html=0;align=left;verticalAlign=top;spacing=12;fontFamily=Arial;fontSize=13;fillColor=#ffffff;strokeColor=#1c1c1c;" value="products&#xa;id INT PK&#xa;code VARCHAR(40) UNIQUE&#xa;name VARCHAR(200)" vertex="1">
+          <mxGeometry height="120" width="260" x="40" y="320" as="geometry" />
+        </mxCell>
+        <mxCell id="order_lines" parent="1" style="rounded=0;whiteSpace=wrap;html=0;align=left;verticalAlign=top;spacing=12;fontFamily=Arial;fontSize=13;fillColor=#ffffff;strokeColor=#1c1c1c;" value="order_lines&#xa;order_id INT&#xa;product_id INT&#xa;quantity INT&#xa;PK (order_id, product_id)&#xa;FK order_id → orders.id&#xa;FK product_id → products.id" vertex="1">
+          <mxGeometry height="140" width="280" x="400" y="320" as="geometry" />
+        </mxCell>
+        <mxCell id="production_orders" parent="1" style="rounded=0;whiteSpace=wrap;html=0;align=left;verticalAlign=top;spacing=12;fontFamily=Arial;fontSize=13;fillColor=#ffffff;strokeColor=#1c1c1c;" value="production_orders&#xa;id INT AI PK&#xa;order_id INT UNIQUE&#xa;launch_date DATE&#xa;department VARCHAR(160)&#xa;FK order_id → orders.id" vertex="1">
+          <mxGeometry height="140" width="280" x="400" y="550" as="geometry" />
+        </mxCell>
+        <mxCell id="rel1" edge="1" parent="1" source="customers" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;endArrow=none;fontSize=12;labelBackgroundColor=#ffffff;" target="orders" value="1 : N">
+          <mxGeometry relative="1" y="10" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rel2" edge="1" parent="1" source="orders" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;endArrow=none;fontSize=12;labelBackgroundColor=#ffffff;" target="order_lines" value="1 : N">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel3" edge="1" parent="1" source="products" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;endArrow=none;fontSize=12;labelBackgroundColor=#ffffff;" target="order_lines" value="1 : N">
+          <mxGeometry relative="1" y="10" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="380" y="380" />
+              <mxPoint x="380" y="380" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rel4" edge="1" parent="1" source="orders" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;endArrow=none;fontSize=12;labelBackgroundColor=#ffffff;" target="production_orders" value="1 : 0..1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="730" y="120" />
+              <mxPoint x="730" y="620" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram name="Спецификация" id="1">
+    <mxGraphModel dx="999" dy="683" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="products_spec" parent="1" style="rounded=0;whiteSpace=wrap;html=0;align=left;verticalAlign=top;spacing=12;fontFamily=Arial;fontSize=13;fillColor=#ffffff;strokeColor=#1c1c1c;" value="products&#xa;id INT PK&#xa;code VARCHAR(40) UNIQUE&#xa;name VARCHAR(200)" vertex="1">
+          <mxGeometry height="120" width="260" x="320" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="material_norms" parent="1" style="rounded=0;whiteSpace=wrap;html=0;align=left;verticalAlign=top;spacing=12;fontFamily=Arial;fontSize=13;fillColor=#ffffff;strokeColor=#1c1c1c;" value="material_norms&#xa;product_id INT&#xa;material_id INT&#xa;norm DECIMAL(14,6)&#xa;PK (product_id, material_id)&#xa;FK product_id → products.id&#xa;FK material_id → materials.id" vertex="1">
+          <mxGeometry height="140" width="280" x="40" y="320" as="geometry" />
+        </mxCell>
+        <mxCell id="materials" parent="1" style="rounded=0;whiteSpace=wrap;html=0;align=left;verticalAlign=top;spacing=12;fontFamily=Arial;fontSize=13;fillColor=#ffffff;strokeColor=#1c1c1c;" value="materials&#xa;id INT PK&#xa;name VARCHAR(200)&#xa;unit VARCHAR(30)&#xa;price DECIMAL(14,4)" vertex="1">
+          <mxGeometry height="120" width="260" x="40" y="560" as="geometry" />
+        </mxCell>
+        <mxCell id="operation_norms" parent="1" style="rounded=0;whiteSpace=wrap;html=0;align=left;verticalAlign=top;spacing=12;fontFamily=Arial;fontSize=13;fillColor=#ffffff;strokeColor=#1c1c1c;" value="operation_norms&#xa;product_id INT&#xa;operation_id INT&#xa;hours DECIMAL(14,6)&#xa;PK (product_id, operation_id)&#xa;FK product_id → products.id&#xa;FK operation_id → operations.id" vertex="1">
+          <mxGeometry height="140" width="280" x="420" y="320" as="geometry" />
+        </mxCell>
+        <mxCell id="operations" parent="1" style="rounded=0;whiteSpace=wrap;html=0;align=left;verticalAlign=top;spacing=12;fontFamily=Arial;fontSize=13;fillColor=#ffffff;strokeColor=#1c1c1c;" value="operations&#xa;id INT PK&#xa;name VARCHAR(200)&#xa;rate_hour DECIMAL(14,4)" vertex="1">
+          <mxGeometry height="120" width="260" x="420" y="560" as="geometry" />
+        </mxCell>
+        <mxCell id="rel1_spec" edge="1" parent="1" source="products_spec" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;endArrow=none;fontSize=12;labelBackgroundColor=#ffffff;" target="material_norms" value="1 : N">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel2_spec" edge="1" parent="1" source="materials" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;endArrow=none;fontSize=12;labelBackgroundColor=#ffffff;" target="material_norms" value="1 : N">
+          <mxGeometry relative="1" y="-20" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="170" y="490" />
+              <mxPoint x="170" y="490" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rel3_spec" edge="1" parent="1" source="products_spec" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;endArrow=none;fontSize=12;labelBackgroundColor=#ffffff;" target="operation_norms" value="1 : N">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel4_spec" edge="1" parent="1" source="operations" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;endArrow=none;fontSize=12;labelBackgroundColor=#ffffff;" target="operation_norms" value="1 : N">
+          <mxGeometry relative="1" y="-20" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="550" y="480" />
+              <mxPoint x="550" y="480" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram name="Доступ и аудит" id="2">
+    <mxGraphModel dx="989" dy="676" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="users" parent="1" style="rounded=0;whiteSpace=wrap;html=0;align=left;verticalAlign=top;spacing=12;fontFamily=Arial;fontSize=13;fillColor=#ffffff;strokeColor=#1c1c1c;" value="users&#xa;id INT AI PK&#xa;login VARCHAR(64) UNIQUE&#xa;password_hash VARCHAR(300)&#xa;full_name VARCHAR(160)&#xa;role ENUM(&#39;Administrator&#39;,&#39;User&#39;)&#xa;failed_attempts INT&#xa;blocked BOOLEAN" vertex="1">
+          <mxGeometry height="180" width="280" x="40" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="order_audit" parent="1" style="rounded=0;whiteSpace=wrap;html=0;align=left;verticalAlign=top;spacing=12;fontFamily=Arial;fontSize=13;fillColor=#ffffff;strokeColor=#1c1c1c;" value="order_audit&#xa;id INT AI PK&#xa;order_id INT (исторический)&#xa;old_status VARCHAR(30)&#xa;new_status VARCHAR(30)&#xa;changed_at TIMESTAMP&#xa;order_id: без FK (сохранение истории)" vertex="1">
+          <mxGeometry height="160" width="280" x="40" y="320" as="geometry" />
+        </mxCell>
+        <mxCell id="orders" parent="1" style="rounded=0;whiteSpace=wrap;html=0;align=left;verticalAlign=top;spacing=12;fontFamily=Arial;fontSize=13;fillColor=#ffffff;strokeColor=#1c1c1c;" value="orders&#xa;id INT AI PK&#xa;customer_id VARCHAR(32)&#xa;created_by INT&#xa;status ENUM(...)&#xa;created_at TIMESTAMP" vertex="1">
+          <mxGeometry height="140" width="260" x="400" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="rel_user_order" edge="1" parent="1" source="users" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;endArrow=none;fontSize=12;labelBackgroundColor=#ffffff;" target="orders" value="1 : N · created_by">
+          <mxGeometry relative="1" y="10" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="380" y="130" />
+              <mxPoint x="380" y="130" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
